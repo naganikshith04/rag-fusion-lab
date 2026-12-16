@@ -1,0 +1,14 @@
+{
+  "questions": [
+    {"id": "q01", "text": "How does chlorophyll in a chloroplast turn sunlight into glucose?", "gold": ["d01"], "style": "well-formed"},
+    {"id": "q02", "text": "What makes a volcano release magma, lava and ash?", "gold": ["d02"], "style": "well-formed"},
+    {"id": "q03", "text": "Who introduced movable type printing with Gutenberg?", "gold": ["d03"], "style": "well-formed"},
+    {"id": "q04", "text": "How do honeybees use the waggle dance to find nectar and pollen?", "gold": ["d04"], "style": "well-formed"},
+    {"id": "q05", "text": "Why do the moon and the sun cause spring tides in the ocean?", "gold": ["d05"], "style": "well-formed"},
+    {"id": "q06", "text": "Which mould did Fleming find that killed bacteria and became an antibiotic?", "gold": ["d06"], "style": "well-formed"},
+    {"id": "q07", "text": "Roman aqueduct arches gradient", "gold": ["d07"], "style": "terse"},
+    {"id": "q08", "text": "moraine glacier valley ice", "gold": ["d08"], "style": "terse"},
+    {"id": "q09", "text": "Galileo telescope Jupiter", "gold": ["d09"], "style": "terse"},
+    {"id": "q10", "text": "Jenner cowpox smallpox vaccination immunity", "gold": ["d10"], "style": "terse"}
+  ]
+}

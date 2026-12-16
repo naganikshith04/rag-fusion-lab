@@ -1,0 +1,15 @@
+{
+  "tolerance": 1e-6,
+  "cases": [
+    {"name": "arize worked example", "k": 60, "lists": [["B", "C"], ["A", "B"]],
+     "expected": [["B", 0.032522], ["A", 0.016393], ["C", 0.016129]]},
+    {"name": "small k", "k": 1, "lists": [["a", "b", "c"], ["c", "a"]],
+     "expected": [["a", 0.833333], ["c", 0.75], ["b", 0.333333]]},
+    {"name": "single list keeps order", "k": 60, "lists": [["x", "y", "z"]],
+     "expected": [["x", 0.016393], ["y", 0.016129], ["z", 0.015873]]},
+    {"name": "duplicates keep first occurrence", "k": 60, "lists": [["a", "a", "b"]],
+     "expected": [["a", 0.016393], ["b", 0.016129]]},
+    {"name": "ties break by doc id", "k": 60, "lists": [["b"], ["a"]],
+     "expected": [["a", 0.016393], ["b", 0.016393]]}
+  ]
+}

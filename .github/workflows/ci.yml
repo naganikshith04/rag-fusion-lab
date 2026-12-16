@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU torch and dependencies
+        run: |
+          pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+      - name: Lint (compile all)
+        run: python -m compileall -q backend scripts tests
+      - name: Offline tests (fake embedder, fake expander)
+        run: python -m pytest
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.9"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ hashFiles('web/package.json') }}
+      - name: Install
+        working-directory: web
+        run: npm install
+      - name: Syntax check of pure helpers
+        working-directory: web
+        run: for f in lib/*.js; do node --check "$f"; done
+      - name: Node tests
+        working-directory: web
+        run: npm test
+      - name: Build
+        working-directory: web
+        run: npm run build
+
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if dataset files are tracked
+        run: |
+          if git ls-files | grep -E '(^data/|corpus\.jsonl$|qrels/)'; then
+            echo "Dataset files must not be committed"; exit 1
+          fi
