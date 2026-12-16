@@ -5,6 +5,7 @@ MODEL ?= qwen3:8b
 
 setup:
 	$(PY) -m pip install -r requirements.txt
+	$(PY) -m pip install -r requirements-ml.txt
 	$(PY) -m pip install -e . --no-deps
 	cd web && npm install
 

@@ -1,6 +1,4 @@
 faiss-cpu==1.16.1
-sentence-transformers==6.3.0
-torch==2.15.0
 ollama==0.6.5
 fastapi==0.168.1
 uvicorn==0.58.0
