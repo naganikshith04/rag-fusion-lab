@@ -2,6 +2,6 @@ faiss-cpu==1.16.1
 ollama==0.6.5
 fastapi==0.168.1
 uvicorn==0.58.0
-numpy==2.5.5
+numpy==2.4.6
 httpx==0.29.0
 pytest==9.2.0

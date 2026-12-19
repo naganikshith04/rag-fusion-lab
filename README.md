@@ -91,7 +91,7 @@ Command to reproduce:
 make eval MODEL=qwen3:8b
 ```
 
-Results are added after the first real run; none are claimed here. When a run is committed, the table below is copied from the report in `reports/` and a test checks that every figure matches it.
+No real run has been committed yet: there is no report, expansions cache or `eval/questions.json` in this repo, so no results are claimed here. Producing them needs a local Ollama model (`qwen3:8b` plus a smaller one) and network access for the dataset, which were not available when this was last edited. After running `make eval MODEL=qwen3:8b`, copy the table and the paired win/loss counts from the report in `reports/` and commit `reports/` and `eval/questions.json` alongside it.
 
 <!-- results:start -->
 No committed run yet.

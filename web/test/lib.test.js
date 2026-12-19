@@ -7,7 +7,7 @@ import { rankChangeSentence, rankOf } from "../lib/sentence.js";
 import { classifyTick, buildTicks, filterTicks, countTicks, deltaLabel } from "../lib/evalhelpers.js";
 import { contrastRatio } from "../lib/contrast.js";
 
-const vectors = JSON.parse(readFileSync(new URL("../../fixtures/rrf_vectors.json", import.meta.url), "utf8"));
+const vectors = JSON.parse(readFileSync(new URL("./rrf_vectors.json", import.meta.url), "utf8"));
 
 test("client RRF matches the shared Python reference vectors", () => {
   for (const c of vectors.cases) {
