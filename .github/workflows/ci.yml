@@ -57,6 +57,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fail if dataset files are tracked
         run: |
-          if git ls-files | grep -E '(^data/|corpus\.jsonl$|qrels/)'; then
+          # a downloaded BEIR set (data/, corpus.jsonl, qrels/) must not be committed; the small test fixture in fixtures/ may be
+          if git ls-files | grep -E '(^data/|(^|/)corpus\.jsonl$|(^|/)qrels/)'; then
             echo "Dataset files must not be committed"; exit 1
           fi
